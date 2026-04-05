@@ -1,4 +1,4 @@
 basic-model/
 package-data/
 .snakemake/
-logs/
+log/
