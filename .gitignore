@@ -2,3 +2,4 @@ basic-model/
 package-data/
 .snakemake/
 log/
+test-model/
