@@ -26,7 +26,31 @@ rule build_bcs:
           "package-data/sto.json"
     output:
         "package-data/ghb.json",
-        "package-data/chd.json"
+        "package-data/chd.json",
+        "package-data/ic.json"
     conda: "envs/snakemake.yaml"
     log: notebook="log/build-bcs.py.ipynb"
     notebook: "notebooks/build-bcs.py.ipynb"
+
+rule build_basic_model:
+    input:  "package-data/chd.json",
+            "package-data/dis.json",
+            "package-data/ghb.json",
+            "package-data/npf.json",
+            "package-data/sto.json",
+            "package-data/tdis.json",
+            "package-data/ic.json"
+    conda: "envs/snakemake.yaml"
+    log: notebook="log/build-basic-model.py.ipynb"
+    notebook: "notebooks/build-basic-model.py.ipynb"
+
+rule build_wel_and_uzf:
+    input: "inputs/wel.csv",
+            "inputs/uzf.csv",
+            "package-data/dis.json",
+            "package-data/sto.json"
+    output: "package-data/wel.json",
+            "package-data/uzf.json"
+    conda: "envs/snakemake.yaml"
+    log: notebook='log/build-wel-and-uzf.py.ipynb'
+    notebook: "notebooks/build-wel-and-uzf.py.ipynb"
