@@ -39,18 +39,22 @@ rule build_basic_model:
             "package-data/npf.json",
             "package-data/sto.json",
             "package-data/tdis.json",
-            "package-data/ic.json"
+            "package-data/ic.json",
+            "package-data/uzf.json",
+            "package-data/wel.json"
     conda: "envs/snakemake.yaml"
     log: notebook="log/build-basic-model.py.ipynb"
     notebook: "notebooks/build-basic-model.py.ipynb"
 
 rule build_wel_and_uzf:
-    input: "inputs/wel.csv",
+    input:  "inputs/wel.csv",
             "inputs/uzf.csv",
+            "inputs/spds.csv",
             "package-data/dis.json",
             "package-data/sto.json"
     output: "package-data/wel.json",
-            "package-data/uzf.json"
+            "package-data/uzf.json",
+            "package-data/mvr.json"
     conda: "envs/snakemake.yaml"
     log: notebook='log/build-wel-and-uzf.py.ipynb'
     notebook: "notebooks/build-wel-and-uzf.py.ipynb"
